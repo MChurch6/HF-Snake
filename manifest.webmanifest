@@ -1,0 +1,14 @@
+{
+  "name": "HF Snake",
+  "short_name": "HF Snake",
+  "description": "Collect HF logos and chase your best score.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#052e66",
+  "theme_color": "#052e66",
+  "orientation": "portrait-primary",
+  "icons": [
+    {"src":"assets/HF_Logo_White.png","sizes":"any","type":"image/png","purpose":"any maskable"}
+  ]
+}

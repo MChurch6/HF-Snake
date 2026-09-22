@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#052e66">
+  <meta name="description" content="HF Snake — collect the logos and chase your best score.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/HF_Logo_White.png">
+  <link rel="apple-touch-icon" href="assets/HF_Logo_White.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>HF Snake</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar" aria-label="Scoreboard">
+      <div class="brand"><img src="assets/HF_Logo_White.png" alt="HF"><span>Snake</span></div>
+      <div class="scores">
+        <div><span>Score</span><strong id="score">0</strong></div>
+        <div><span>Best</span><strong id="best">0</strong></div>
+      </div>
+    </header>
+
+    <section class="game-shell" id="gameShell">
+      <canvas id="game" aria-label="HF Snake game board"></canvas>
+      <div class="overlay" id="startScreen">
+        <img class="hero-logo" src="assets/HF_Logo_White.png" alt="HF logo">
+        <p class="eyebrow">Welcome to</p>
+        <h1>HF Snake</h1>
+        <p>Collect the HF logos, grow your snake and beat your best score.</p>
+        <button class="primary" id="startButton">Start game</button>
+        <small>Swipe, use the control pad, or press the arrow keys</small>
+      </div>
+      <div class="pause-badge" id="pauseBadge" hidden>Paused</div>
+    </section>
+
+    <section class="controls" aria-label="Touch controls">
+      <button class="control up" data-direction="up" aria-label="Move up">▲</button>
+      <button class="control left" data-direction="left" aria-label="Move left">◀</button>
+      <div class="control-center" aria-hidden="true"></div>
+      <button class="control right" data-direction="right" aria-label="Move right">▶</button>
+      <button class="control down" data-direction="down" aria-label="Move down">▼</button>
+    </section>
+    <p class="hint"><kbd>Space</kbd> pauses · Sound <button id="soundToggle" class="text-button" aria-pressed="true">on</button></p>
+  </main>
+
+  <dialog id="gameOverModal" class="modal">
+    <div class="modal-card">
+      <p class="eyebrow">Run complete</p>
+      <h2>Game over</h2>
+      <p class="result-label">You collected</p>
+      <strong class="final-score" id="finalScore">0</strong>
+      <p id="resultMessage">HF logos</p>
+      <div class="modal-actions">
+        <button class="primary" id="restartButton">Play again</button>
+        <button class="secondary" id="shareButton">Share score</button>
+      </div>
+      <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <script src="js/game.js" defer></script>
+</body>
+</html>
